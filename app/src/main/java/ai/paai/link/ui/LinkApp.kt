@@ -183,6 +183,7 @@ fun LinkApp(vm: LinkViewModel, pendingAction: MutableStateFlow<String?>) {
             composable("group") { GroupScreen(vm, gate, onBack = { nav.popBackStack() }, onChat = { nav.navigate("chat/${it.hex}") }) }
             composable("diagnostics") { DiagnosticsScreen(vm, onBack = { nav.popBackStack() }) }
             composable("settings") { SettingsScreen(vm, onBack = { nav.popBackStack() }) }
+            composable("background") { BackgroundSetupScreen(onBack = { nav.popBackStack() }) }
             composable("map?lat={lat}&lon={lon}") { entry ->
                 MapScreen(
                     vm, entry.arguments?.getString("lat")?.toDoubleOrNull(), entry.arguments?.getString("lon")?.toDoubleOrNull(),

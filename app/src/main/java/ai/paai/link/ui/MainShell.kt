@@ -133,6 +133,8 @@ fun MeTab(vm: LinkViewModel, gate: PermissionGate, onTab: (String) -> Unit, onNa
                         else -> "Version ${vm.c.updates.currentVersion} · tap to check"
                     },
                 ) { if (up.available != null) vm.c.updates.downloadAndInstall(context) else vm.c.updates.check() }
+                val todo = BackgroundSetup.remaining(context)
+                MenuRow("Keep running in background", if (todo == 0) "Done: calls ring with the screen off" else "$todo step${if (todo == 1) "" else "s"} left so calls ring with the screen off") { onNavigate("background") }
                 MenuRow("Map areas", "Download or import offline maps") { onNavigate("mapareas") }
                 MenuRow("Devices & connections", "Paired phones, rename, unpair, Wi-Fi Direct") { onNavigate("devices") }
                 MenuRow("Settings", "Name, relaying, Wi-Fi Aware, groups") { onNavigate("settings") }

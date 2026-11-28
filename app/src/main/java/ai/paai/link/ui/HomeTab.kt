@@ -181,6 +181,25 @@ fun HomeTab(vm: LinkViewModel, gate: PermissionGate, onTab: (String) -> Unit, on
 
             Column(Modifier.padding(horizontal = 20.dp).padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 UpdateBanner(vm)
+                val ctx = LocalContext.current
+                var bgHidden by remember { mutableStateOf(BackgroundSetup.bannerDismissed(ctx)) }
+                if (online && !bgHidden && BackgroundSetup.remaining(ctx) > 0) {
+                    Row(
+                        Modifier.fillMaxWidth().glass(RoundedCornerShape(18.dp), LinkColors.Warn.copy(alpha = 0.12f), LinkColors.Warn.copy(alpha = 0.4f))
+                            .clickable { onNavigate("background") }.padding(start = 14.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Ring with the screen off", color = Ui.Text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                            Text("${BackgroundSetup.remaining(ctx)} quick settings so calls and the walkie-talkie reach this phone when it is locked.", color = Ui.Sub, fontSize = 12.sp)
+                        }
+                        Text("Later", color = Ui.Sub, fontSize = 13.sp,
+                            modifier = Modifier.clickable { BackgroundSetup.confirm(ctx, "banner_dismissed", true); bgHidden = true }.padding(8.dp))
+                        Text("Set up", color = Color(0xFF2A1A00), fontWeight = FontWeight.Bold, fontSize = 13.sp,
+                            modifier = Modifier.background(LinkColors.Warn, RoundedCornerShape(16.dp)).clickable { onNavigate("background") }
+                                .padding(horizontal = 14.dp, vertical = 8.dp))
+                    }
+                }
                 invites.forEach { inv ->
                     val ptt = inv.mode == GroupMode.PTT
                     Column(

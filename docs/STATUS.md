@@ -161,3 +161,13 @@ on phone 1 only → reconnected in 2 s.
 Fixes: no false "leave group failed" error when the other phone already closed the group; automatic
 reconnecting is switched back on once phones are connected again; the status pill asks before going
 offline; test hooks no longer block the main thread (caused an ANR).
+
+## 0.5.5 — keep running with the screen off (2026-11-28)
+
+First user test (short range): calls clear, delay hardly noticeable. Not yet tried: walkie-talkie,
+range, locked screen. Both test phones are Xiaomi, whose battery saver closes background apps, so a
+locked phone may not ring. New "Keep SRCS running" screen (Home banner, Me → Keep running in
+background; `ui/BackgroundSetup.kt`): notifications, full-screen call notifications (Android 14+),
+battery-optimisation exemption (checked automatically), and on Xiaomi / Redmi / POCO the
+Autostart, battery saver "No restrictions" and lock-screen pop-up pages (opened directly, ticked by
+the user because apps cannot read them). Each opener falls back to the app's settings page.
